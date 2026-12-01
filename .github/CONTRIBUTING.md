@@ -14,7 +14,7 @@ Thank you for considering contributing to this package! This document provides g
 
 ```bash
 # Clone the repository
-git clone https://github.com/horat1us/yii2-scheduling.git
+git clone https://github.com/horat1us-oss/yii2-scheduling.git
 cd yii2-scheduling
 
 # Install dependencies
