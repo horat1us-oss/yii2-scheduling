@@ -72,23 +72,22 @@ coverage:
 
 ### Composer Dependencies
 
-The workflow caches Composer dependencies to speed up builds:
+The workflow caches the `vendor/` directory to speed up builds, and skips `composer install` on a cache hit:
 
 ```yaml
-- name: Get Composer cache directory
+- name: Cache Composer packages
   id: composer-cache
-  run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
-
-- name: Cache Composer dependencies
-  uses: actions/cache@v4
+  uses: actions/cache@v6
   with:
-    path: ${{ steps.composer-cache.outputs.dir }}
-    key: ${{ runner.os }}-php-${{ matrix.php }}-composer-${{ hashFiles('**/composer.lock') }}
+    path: vendor
+    key: ${{ runner.os }}-php-${{ matrix.php-versions }}-${{ hashFiles('**/composer.lock') }}
+    restore-keys: |
+      ${{ runner.os }}-php-${{ matrix.php-versions }}-
 ```
 
 **Cache Key Components:**
 - OS (ubuntu-latest)
-- PHP version (8.4)
+- PHP version (8.4 or 8.5)
 - composer.lock hash (invalidates when dependencies change)
 
 ## Adding PHP Versions
@@ -99,7 +98,6 @@ To test against multiple PHP versions:
 
 ```yaml
 strategy:
-  fail-fast: false
   matrix:
     php-versions: [ '8.4', '8.5' ]  # Add new versions
 ```
@@ -156,14 +154,14 @@ docker run --rm -v $(pwd):/app -w /app php:8.5-cli composer test
    docker run --rm -v $(pwd):/app -w /app php:8.4-cli composer test
    ```
 
-### PCOV Not Generating Coverage
+### Xdebug Not Generating Coverage
 
 **Error:** No coverage data generated
 
 **Solution:**
-1. Ensure PCOV is enabled in setup-php:
+1. Ensure Xdebug is enabled in setup-php:
    ```yaml
-   coverage: pcov
+   coverage: xdebug
    ```
 2. Verify phpunit.xml has proper coverage configuration
 3. Check that source files are included in coverage
@@ -181,10 +179,10 @@ docker run --rm -v $(pwd):/app -w /app php:8.5-cli composer test
 
 ## Performance Tips
 
-1. **Use PCOV instead of Xdebug** - Faster coverage generation
+1. **Generate coverage once per job** - `composer cover` runs the tests and writes coverage.xml in a single pass
 2. **Cache Composer dependencies** - Saves ~30-60 seconds per run
 3. **Run jobs in parallel** - The PHP 8.4 and PHP 8.5 jobs run simultaneously
-4. **Use fail-fast: false** - Continue testing other versions if one fails
+4. **Validate composer.json early** - `composer validate` runs before installing dependencies
 
 ## Monitoring
 
@@ -211,4 +209,4 @@ docker run --rm -v $(pwd):/app -w /app php:8.5-cli composer test
 - [GitHub Actions Documentation](https://docs.github.com/en/actions)
 - [Codecov Documentation](https://docs.codecov.com/)
 - [PHPUnit Documentation](https://phpunit.de/documentation.html)
-- [PCOV Extension](https://github.com/krakjoe/pcov)
+- [Xdebug Coverage](https://xdebug.org/docs/code_coverage)
