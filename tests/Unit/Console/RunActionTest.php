@@ -14,11 +14,13 @@ use Horat1us\Yii\Schedule\Events\BeforeTaskEvent;
 use Horat1us\Yii\Schedule\ScheduleManager;
 use Horat1us\Yii\Schedule\TaskRunner;
 use Horat1us\Yii\Schedule\Tasks\Task;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Process\Process;
 use yii\console\Controller as BaseController;
 use yii\console\ExitCode;
 
+#[AllowMockObjectsWithoutExpectations]
 class RunActionTest extends TestCase
 {
     private BaseController $controller;

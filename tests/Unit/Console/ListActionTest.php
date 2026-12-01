@@ -10,10 +10,12 @@ use Horat1us\Yii\Schedule\Contracts\TaskInterface;
 use Horat1us\Yii\Schedule\Filters\Cron;
 use Horat1us\Yii\Schedule\ScheduleManager;
 use Horat1us\Yii\Schedule\TaskEvaluator;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\TestCase;
 use yii\console\Controller as BaseController;
 use yii\console\ExitCode;
 
+#[AllowMockObjectsWithoutExpectations]
 class ListActionTest extends TestCase
 {
     private BaseController $controller;

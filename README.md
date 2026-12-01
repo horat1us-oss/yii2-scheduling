@@ -1,9 +1,10 @@
 # Yii2 Scheduling Package
 
-[![CI](https://github.com/horat1us-oss/yii2-scheduling/workflows/CI/badge.svg)](https://github.com/horat1us-oss/yii2-scheduling/actions)
-[![codecov](https://codecov.io/gh/horat1us/yii2-scheduling/branch/master/graph/badge.svg)](https://codecov.io/gh/horat1us/yii2-scheduling)
-[![PHP Version](https://img.shields.io/badge/php-%3E%3D8.4-8892BF.svg)](https://php.net/)
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Latest Stable Version](https://poser.pugx.org/horat1us/yii2-scheduling/version)](https://packagist.org/packages/horat1us/yii2-scheduling)
+[![Total Downloads](https://poser.pugx.org/horat1us/yii2-scheduling/downloads)](https://packagist.org/packages/horat1us/yii2-scheduling)
+[![Test & Lint](https://github.com/horat1us-oss/yii2-scheduling/actions/workflows/php.yml/badge.svg?branch=master)](https://github.com/horat1us-oss/yii2-scheduling/actions/workflows/php.yml)
+[![codecov](https://codecov.io/gh/horat1us-oss/yii2-scheduling/branch/master/graph/badge.svg)](https://codecov.io/gh/horat1us-oss/yii2-scheduling)
+[![License](https://poser.pugx.org/horat1us/yii2-scheduling/license)](https://packagist.org/packages/horat1us/yii2-scheduling)
 
 A modern, flexible task scheduling library for Yii2 applications using PHP 8.4+ features.
 
