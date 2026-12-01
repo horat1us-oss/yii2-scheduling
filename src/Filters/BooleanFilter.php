@@ -19,8 +19,7 @@ readonly class BooleanFilter implements FilterInterface
     public function __construct(
         private bool $value,
         private ?string $description = null,
-    ) {
-    }
+    ) {}
 
     public function passes(\DateTimeInterface $dateTime): bool
     {

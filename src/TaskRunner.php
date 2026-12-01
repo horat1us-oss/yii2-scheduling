@@ -124,7 +124,7 @@ class TaskRunner extends Component
                 // Trigger after event
                 $this->trigger(
                     self::EVENT_AFTER_TASK,
-                    new AfterTaskEvent($run['task'], $scheduledTime, $run['processes'], $executionTime, $timedOut)
+                    new AfterTaskEvent($run['task'], $scheduledTime, $run['processes'], $executionTime, $timedOut),
                 );
             }
 

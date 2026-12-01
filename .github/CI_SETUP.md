@@ -9,52 +9,23 @@ The project uses **GitHub Actions** for automated testing, linting, and code cov
 ## Workflow Structure
 
 ### File Location
-`.github/workflows/ci.yml`
+`.github/workflows/php.yml`
 
 ### Jobs
 
-#### 1. Lint Job
-**Purpose:** Validate PSR-12 code style compliance
+The workflow runs one job per PHP version: `PHP 8.4 Test on ubuntu-latest` and `PHP 8.5 Test on ubuntu-latest`.
 
 **Steps:**
 - Checkout code
-- Setup PHP with extensions
+- Setup PHP with Xdebug for coverage
+- Validate composer.json and composer.lock
 - Cache Composer dependencies
 - Install dependencies
-- Run `composer lint` (PHPCS)
+- Run `composer lint` (PHP-CS-Fixer, PER-CS 3.0)
+- Run `composer cover` (PHPUnit with Clover coverage)
+- Upload coverage to Codecov
 
-**Matrix:** PHP 8.4
-
-**When it runs:** On every push and PR
-
-#### 2. Test Job
-**Purpose:** Run the full test suite
-
-**Steps:**
-- Checkout code
-- Setup PHP with PCOV extension
-- Cache Composer dependencies
-- Install dependencies
-- Run `composer test` (PHPUnit)
-
-**Matrix:** PHP 8.4
-
-**When it runs:** On every push and PR
-
-#### 3. Coverage Job
-**Purpose:** Generate and upload code coverage
-
-**Steps:**
-- Checkout code
-- Setup PHP with PCOV extension
-- Cache Composer dependencies
-- Install dependencies
-- Generate coverage report (Clover XML format)
-- Upload to Codecov
-
-**PHP Version:** 8.4 only (no need to generate coverage multiple times)
-
-**When it runs:** On every push and PR
+**When it runs:** On every push and PR to `master`
 
 ## Codecov Configuration
 
@@ -81,57 +52,57 @@ The project uses **GitHub Actions** for automated testing, linting, and code cov
 
 ### Codecov Configuration File
 
-**File:** `.codecov.yml`
+**File:** `codecov.yml`
+
+Coverage only includes `src/` (via the `<source>` section of `phpunit.xml`).
 
 **Key Settings:**
 ```yaml
 coverage:
-  range: "70...100"  # Target coverage range
-  precision: 2        # Decimal precision
-
-ignore:
-  - "tests/**/*"      # Don't count test files
-  - "legacy/**/*"     # Ignore legacy code
-  - "vendor/**/*"     # Ignore dependencies
+  status:
+    project:
+      default:
+        target: auto
+    patch:
+      default:
+        informational: true
 ```
 
 ## Caching Strategy
 
 ### Composer Dependencies
 
-The workflow caches Composer dependencies to speed up builds:
+The workflow caches the `vendor/` directory to speed up builds, and skips `composer install` on a cache hit:
 
 ```yaml
-- name: Get Composer cache directory
+- name: Cache Composer packages
   id: composer-cache
-  run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
-
-- name: Cache Composer dependencies
-  uses: actions/cache@v4
+  uses: actions/cache@v6
   with:
-    path: ${{ steps.composer-cache.outputs.dir }}
-    key: ${{ runner.os }}-php-${{ matrix.php }}-composer-${{ hashFiles('**/composer.lock') }}
+    path: vendor
+    key: ${{ runner.os }}-php-${{ matrix.php-versions }}-${{ hashFiles('**/composer.lock') }}
+    restore-keys: |
+      ${{ runner.os }}-php-${{ matrix.php-versions }}-
 ```
 
 **Cache Key Components:**
 - OS (ubuntu-latest)
-- PHP version (8.4)
+- PHP version (8.4 or 8.5)
 - composer.lock hash (invalidates when dependencies change)
 
 ## Adding PHP Versions
 
 To test against multiple PHP versions:
 
-1. **Update the matrix in ci.yml:**
+1. **Update the matrix in php.yml:**
 
 ```yaml
 strategy:
-  fail-fast: false
   matrix:
-    php: ['8.4', '8.5']  # Add new versions
+    php-versions: [ '8.4', '8.5' ]  # Add new versions
 ```
 
-2. **Apply to both lint and test jobs**
+2. **The single job runs lint and tests for every version**
 
 3. **Test locally first** if possible:
 ```bash
@@ -144,13 +115,9 @@ docker run --rm -v $(pwd):/app -w /app php:8.5-cli composer test
 
 ### Project-level Coverage
 - **Target:** Auto (maintains current level)
-- **Threshold:** 1% (allows small decreases)
 
 ### Patch Coverage
-- **Target:** Auto
-- **Threshold:** 1%
-
-These settings prevent PRs from significantly reducing coverage.
+- **Informational:** reported, but never fails the check
 
 ## Troubleshooting
 
@@ -187,14 +154,14 @@ These settings prevent PRs from significantly reducing coverage.
    docker run --rm -v $(pwd):/app -w /app php:8.4-cli composer test
    ```
 
-### PCOV Not Generating Coverage
+### Xdebug Not Generating Coverage
 
 **Error:** No coverage data generated
 
 **Solution:**
-1. Ensure PCOV is enabled in setup-php:
+1. Ensure Xdebug is enabled in setup-php:
    ```yaml
-   coverage: pcov
+   coverage: xdebug
    ```
 2. Verify phpunit.xml has proper coverage configuration
 3. Check that source files are included in coverage
@@ -212,16 +179,16 @@ These settings prevent PRs from significantly reducing coverage.
 
 ## Performance Tips
 
-1. **Use PCOV instead of Xdebug** - Faster coverage generation
+1. **Generate coverage once per job** - `composer cover` runs the tests and writes coverage.xml in a single pass
 2. **Cache Composer dependencies** - Saves ~30-60 seconds per run
-3. **Run jobs in parallel** - Lint, test, and coverage run simultaneously
-4. **Use fail-fast: false** - Continue testing other versions if one fails
+3. **Run jobs in parallel** - The PHP 8.4 and PHP 8.5 jobs run simultaneously
+4. **Validate composer.json early** - `composer validate` runs before installing dependencies
 
 ## Monitoring
 
 ### View Workflow Runs
 - Go to Actions tab in GitHub repository
-- Click on CI workflow
+- Click on the Test & Lint workflow
 - View individual job logs
 
 ### View Coverage Reports
@@ -242,4 +209,4 @@ These settings prevent PRs from significantly reducing coverage.
 - [GitHub Actions Documentation](https://docs.github.com/en/actions)
 - [Codecov Documentation](https://docs.codecov.com/)
 - [PHPUnit Documentation](https://phpunit.de/documentation.html)
-- [PCOV Extension](https://github.com/krakjoe/pcov)
+- [Xdebug Coverage](https://xdebug.org/docs/code_coverage)

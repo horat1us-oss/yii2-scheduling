@@ -7,9 +7,11 @@ namespace Horat1us\Yii\Schedule\Tests\Unit\Events;
 use Horat1us\Yii\Schedule\Commands\ShellCommand;
 use Horat1us\Yii\Schedule\Events\AfterTaskEvent;
 use Horat1us\Yii\Schedule\Tasks\Task;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Process\Process;
 
+#[AllowMockObjectsWithoutExpectations]
 class AfterTaskEventTest extends TestCase
 {
     public function testEventConstruction(): void

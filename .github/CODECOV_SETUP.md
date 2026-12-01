@@ -62,20 +62,17 @@ You should see:
 
 ## Configuration
 
-The `.codecov.yml` file controls coverage reporting:
+The `codecov.yml` file controls coverage reporting. Coverage only includes `src/` (via the `<source>` section of `phpunit.xml`), and the patch status is informational:
 
 ```yaml
 coverage:
-  range: "70...100"    # Green for 70-100%, yellow/red below
-
-ignore:
-  - "tests/**/*"       # Don't count test files
-  - "legacy/**/*"      # Ignore legacy code
-
-status:
-  project:
-    target: auto       # Maintain current coverage
-    threshold: 1%      # Allow 1% decrease
+  status:
+    project:
+      default:
+        target: auto
+    patch:
+      default:
+        informational: true
 ```
 
 ## Badges
@@ -115,12 +112,12 @@ Add badges to README.md:
 ### Coverage shows 0% or incorrect
 
 **Check:**
-1. Are paths in .codecov.yml correct?
+1. Does the `<source>` section of phpunit.xml include `src/`?
 2. Is coverage being generated with correct paths?
 3. Are too many files ignored?
 
 **Fix:**
-1. Update `ignore` patterns in .codecov.yml
+1. Update the `<source>` section of phpunit.xml
 2. Check that `src/` directory is included
 3. Verify coverage locally first
 

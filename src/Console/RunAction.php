@@ -30,7 +30,7 @@ class RunAction extends Action
         $controller,
         ?ScheduleManager $scheduleManager = null,
         ?TaskRunner $taskRunner = null,
-        $config = []
+        $config = [],
     ) {
         parent::__construct($id, $controller, $config);
         $this->scheduleManager = $scheduleManager ?? \Yii::$container->get(ScheduleManager::class);
@@ -49,7 +49,7 @@ class RunAction extends Action
 
         $this->controller->stdout(
             sprintf("Running %d task(s) at %s\n\n", count($dueTasks), $dateTime->toDateTimeString()),
-            Console::FG_CYAN
+            Console::FG_CYAN,
         );
 
         // Attach output handlers to events

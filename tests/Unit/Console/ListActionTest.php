@@ -10,10 +10,12 @@ use Horat1us\Yii\Schedule\Contracts\TaskInterface;
 use Horat1us\Yii\Schedule\Filters\Cron;
 use Horat1us\Yii\Schedule\ScheduleManager;
 use Horat1us\Yii\Schedule\TaskEvaluator;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\TestCase;
 use yii\console\Controller as BaseController;
 use yii\console\ExitCode;
 
+#[AllowMockObjectsWithoutExpectations]
 class ListActionTest extends TestCase
 {
     private BaseController $controller;
@@ -40,7 +42,7 @@ class ListActionTest extends TestCase
             'list',
             $this->controller,
             $this->scheduleManager,
-            $this->evaluator
+            $this->evaluator,
         );
 
         $this->assertInstanceOf(ListAction::class, $action);
@@ -58,14 +60,14 @@ class ListActionTest extends TestCase
             ->method('stdout')
             ->with(
                 $this->stringContains('No scheduled tasks'),
-                $this->anything()
+                $this->anything(),
             );
 
         $action = new ListAction(
             'list',
             $this->controller,
             $this->scheduleManager,
-            $this->evaluator
+            $this->evaluator,
         );
 
         $exitCode = $action->run();
@@ -104,7 +106,7 @@ class ListActionTest extends TestCase
             'list',
             $this->controller,
             $this->scheduleManager,
-            $this->evaluator
+            $this->evaluator,
         );
 
         $exitCode = $action->run();
@@ -138,7 +140,7 @@ class ListActionTest extends TestCase
             'list',
             $this->controller,
             $this->scheduleManager,
-            $this->evaluator
+            $this->evaluator,
         );
 
         $action->run();
@@ -170,7 +172,7 @@ class ListActionTest extends TestCase
             'list',
             $this->controller,
             $this->scheduleManager,
-            $this->evaluator
+            $this->evaluator,
         );
 
         $action->run();
@@ -205,7 +207,7 @@ class ListActionTest extends TestCase
             'list',
             $this->controller,
             $this->scheduleManager,
-            $this->evaluator
+            $this->evaluator,
         );
 
         $exitCode = $action->run();
@@ -234,14 +236,14 @@ class ListActionTest extends TestCase
             ->method('stdout')
             ->with(
                 $this->stringContains('No scheduled tasks'),
-                $this->anything()
+                $this->anything(),
             );
 
         $action = new ListAction(
             'list',
             $controller,
             $this->scheduleManager,
-            $this->evaluator
+            $this->evaluator,
         );
 
         $action->run();

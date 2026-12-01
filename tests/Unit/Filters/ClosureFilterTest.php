@@ -54,7 +54,7 @@ class ClosureFilterTest extends TestCase
     {
         $filter = new ClosureFilter(
             fn(\DateTimeInterface $dt) => true,
-            'Custom description'
+            'Custom description',
         );
 
         $this->assertSame('Custom description', $filter->getDescription());
@@ -71,8 +71,8 @@ class ClosureFilterTest extends TestCase
     {
         $allowedHours = [9, 10, 11, 12, 13, 14, 15, 16, 17];
         $filter = new ClosureFilter(
-            fn(\DateTimeInterface $dt) => in_array((int)$dt->format('H'), $allowedHours, true),
-            'Business hours (9 AM - 5 PM)'
+            fn(\DateTimeInterface $dt) => in_array((int) $dt->format('H'), $allowedHours, true),
+            'Business hours (9 AM - 5 PM)',
         );
 
         $this->assertTrue($filter->passes(new \DateTime('2025-01-01 09:00:00')));
@@ -85,10 +85,10 @@ class ClosureFilterTest extends TestCase
     {
         // First Monday of the month
         $filter = new ClosureFilter(
-            fn(\DateTimeInterface $dt) =>
-                $dt->format('N') === '1' && // Monday
-                (int)$dt->format('d') <= 7,   // First week
-            'First Monday of the month'
+            fn(\DateTimeInterface $dt)
+                => $dt->format('N') === '1' // Monday
+                && (int) $dt->format('d') <= 7,   // First week
+            'First Monday of the month',
         );
 
         // January 6, 2025 is the first Monday

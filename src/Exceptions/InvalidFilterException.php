@@ -13,7 +13,7 @@ class InvalidFilterException extends ScheduleException
     {
         return new self(
             "Invalid cron expression: {$expression}",
-            previous: $previous
+            previous: $previous,
         );
     }
 
@@ -21,7 +21,7 @@ class InvalidFilterException extends ScheduleException
     {
         return new self(
             "Invalid datetime: {$datetime}",
-            previous: $previous
+            previous: $previous,
         );
     }
 

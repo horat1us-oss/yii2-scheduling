@@ -110,7 +110,7 @@ class TaskRunnerTest extends TestCase
         $this->assertLessThan(5, microtime(true) - $startTime);
         $this->assertSame(
             ['before:slow', 'before:fast', 'after:fast', 'after:slow'],
-            $this->events
+            $this->events,
         );
         $this->assertSame(['fast' => true, 'slow' => false], $this->results);
         $this->assertSame(['fast' => false, 'slow' => true], $this->timedOut);

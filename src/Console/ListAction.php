@@ -28,7 +28,7 @@ class ListAction extends base\Action
         $controller,
         ?ScheduleManager $scheduleManager = null,
         ?TaskEvaluator $evaluator = null,
-        $config = []
+        $config = [],
     ) {
         parent::__construct($id, $controller, $config);
         $this->scheduleManager = $scheduleManager ?? \Yii::$container->get(ScheduleManager::class);
@@ -47,7 +47,7 @@ class ListAction extends base\Action
         $now = Carbon::parse($this->controller->currentTime);
         $this->controller->stdout(
             sprintf("Scheduled Tasks (current time: %s)\n\n", $now->toDateTimeString()),
-            Console::BOLD
+            Console::BOLD,
         );
 
         foreach ($tasks as $index => $task) {
@@ -77,7 +77,7 @@ class ListAction extends base\Action
             "[%d] %s [%s]\n",
             $number,
             $description,
-            $status
+            $status,
         ), Console::BOLD);
 
         // Task details
@@ -96,7 +96,7 @@ class ListAction extends base\Action
                     $prev = $filter->getPreviousRunDate($now);
                     $this->controller->stdout(
                         "        Next: {$next->format('Y-m-d H:i:s')} | Prev: {$prev->format('Y-m-d H:i:s')}\n",
-                        Console::FG_GREY
+                        Console::FG_GREY,
                     );
                 }
             }

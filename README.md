@@ -1,9 +1,10 @@
 # Yii2 Scheduling Package
 
-[![CI](https://github.com/horat1us-oss/yii2-scheduling/workflows/CI/badge.svg)](https://github.com/horat1us-oss/yii2-scheduling/actions)
-[![codecov](https://codecov.io/gh/horat1us/yii2-scheduling/branch/master/graph/badge.svg)](https://codecov.io/gh/horat1us/yii2-scheduling)
-[![PHP Version](https://img.shields.io/badge/php-%3E%3D8.4-8892BF.svg)](https://php.net/)
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Latest Stable Version](https://poser.pugx.org/horat1us/yii2-scheduling/version)](https://packagist.org/packages/horat1us/yii2-scheduling)
+[![Total Downloads](https://poser.pugx.org/horat1us/yii2-scheduling/downloads)](https://packagist.org/packages/horat1us/yii2-scheduling)
+[![Test & Lint](https://github.com/horat1us-oss/yii2-scheduling/actions/workflows/php.yml/badge.svg?branch=master)](https://github.com/horat1us-oss/yii2-scheduling/actions/workflows/php.yml)
+[![codecov](https://codecov.io/gh/horat1us-oss/yii2-scheduling/branch/master/graph/badge.svg)](https://codecov.io/gh/horat1us-oss/yii2-scheduling)
+[![License](https://poser.pugx.org/horat1us/yii2-scheduling/license)](https://packagist.org/packages/horat1us/yii2-scheduling)
 
 A modern, flexible task scheduling library for Yii2 applications using PHP 8.4+ features.
 
@@ -495,7 +496,7 @@ Coverage reports are automatically uploaded to [Codecov](https://codecov.io/gh/h
 
 ```bash
 composer lint
-composer phpcbf
+composer fix
 ```
 
 ## Continuous Integration
@@ -505,25 +506,24 @@ This package uses GitHub Actions for continuous integration:
 ### Automated Checks
 
 Every push and pull request triggers:
-- ✅ **Code Style Check** - PSR-12 compliance validation
-- ✅ **Unit Tests** - Full test suite execution
-- ✅ **Integration Tests** - Bootstrap and DI container tests
-- ✅ **Code Coverage** - Coverage reports uploaded to Codecov
+- ✅ **PHP 8.4 Test on ubuntu-latest** and **PHP 8.5 Test on ubuntu-latest** - each job runs:
+  - **Code Style Check** - PER-CS 3.0 compliance validation (PHP-CS-Fixer)
+  - **Unit and Integration Tests** - Full test suite execution
+  - **Code Coverage** - Coverage reports uploaded to Codecov
 
 ### Multi-Version Support
 
 Tests run on:
-- PHP 8.4 (current)
-- More versions can be added to the matrix as needed
+- PHP 8.4
+- PHP 8.5
 
 ### Workflow Features
 
 - **Dependency Caching** - Composer dependencies cached between runs
 - **Coverage Reporting** - Automatic coverage upload to Codecov
-- **Parallel Jobs** - Linting and testing run in parallel
-- **Fast Feedback** - Using PCOV for fast coverage generation
+- **Parallel Jobs** - PHP 8.4 and PHP 8.5 jobs run in parallel
 
-See the [CI workflow](.github/workflows/ci.yml) for details.
+See the [CI workflow](.github/workflows/php.yml) for details.
 
 ## Architecture
 

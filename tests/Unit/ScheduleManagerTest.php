@@ -9,8 +9,10 @@ use Horat1us\Yii\Schedule\Contracts\TaskProviderInterface;
 use Horat1us\Yii\Schedule\Filters\BooleanFilter;
 use Horat1us\Yii\Schedule\ScheduleManager;
 use Horat1us\Yii\Schedule\Tasks\Task;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\TestCase;
 
+#[AllowMockObjectsWithoutExpectations]
 class ScheduleManagerTest extends TestCase
 {
     private ScheduleManager $manager;
@@ -128,12 +130,12 @@ class ScheduleManagerTest extends TestCase
     {
         $dueTask = new Task(
             commands: new YiiConsoleCommand('due-task'),
-            filters: new BooleanFilter(true)
+            filters: new BooleanFilter(true),
         );
 
         $notDueTask = new Task(
             commands: new YiiConsoleCommand('not-due-task'),
-            filters: new BooleanFilter(false)
+            filters: new BooleanFilter(false),
         );
 
         $this->manager->addTask($dueTask);
