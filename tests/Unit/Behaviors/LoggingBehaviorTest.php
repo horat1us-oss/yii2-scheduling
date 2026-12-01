@@ -39,7 +39,7 @@ class LoggingBehaviorTest extends TestCase
 
         $this->assertSame(
             [[Logger::LEVEL_INFO, 'schedule', 'Starting task: Export (1 commands, 0 filters)']],
-            $this->getLoggedMessages()
+            $this->getLoggedMessages(),
         );
     }
 
@@ -53,7 +53,7 @@ class LoggingBehaviorTest extends TestCase
                 [Logger::LEVEL_INFO, 'schedule', 'Task completed: Export (1 processes, 1.23s)'],
                 [Logger::LEVEL_INFO, 'schedule', "Task output:\nExported 2 requests"],
             ],
-            $this->getLoggedMessages()
+            $this->getLoggedMessages(),
         );
     }
 
@@ -67,7 +67,7 @@ class LoggingBehaviorTest extends TestCase
                 [Logger::LEVEL_ERROR, 'schedule', 'Task failed: Export'],
                 [Logger::LEVEL_ERROR, 'schedule', "Task error output:\nError: Connection refused"],
             ],
-            $this->getLoggedMessages()
+            $this->getLoggedMessages(),
         );
     }
 
@@ -78,7 +78,7 @@ class LoggingBehaviorTest extends TestCase
 
         $this->assertSame(
             [[Logger::LEVEL_ERROR, 'schedule', 'Task timed out after 60s: Export']],
-            $this->getLoggedMessages()
+            $this->getLoggedMessages(),
         );
     }
 
@@ -96,7 +96,7 @@ class LoggingBehaviorTest extends TestCase
 
         $this->assertSame(
             [[Logger::LEVEL_ERROR, 'schedule', 'Task failed: Export']],
-            $this->getLoggedMessages()
+            $this->getLoggedMessages(),
         );
     }
 
@@ -130,7 +130,7 @@ class LoggingBehaviorTest extends TestCase
     {
         return array_map(
             fn(array $message): array => [$message[1], $message[2], $message[0]],
-            \Yii::getLogger()->messages
+            \Yii::getLogger()->messages,
         );
     }
 }

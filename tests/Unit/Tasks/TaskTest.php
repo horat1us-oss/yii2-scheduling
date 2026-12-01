@@ -22,7 +22,7 @@ class TaskTest extends TestCase
             commands: new YiiConsoleCommand('migrate/up'),
             filters: new Cron('* * * * *'),
             timeout: 300,
-            description: 'Test task'
+            description: 'Test task',
         );
 
         $this->assertInstanceOf(TaskInterface::class, $task);
@@ -39,7 +39,7 @@ class TaskTest extends TestCase
                 new YiiConsoleCommand('cache/flush'),
                 new ShellCommand('curl https://example.com'),
             ],
-            filters: new Cron('* * * * *')
+            filters: new Cron('* * * * *'),
         );
 
         $this->assertCount(2, $task->getCommands());
@@ -52,7 +52,7 @@ class TaskTest extends TestCase
             filters: [
                 new Cron('* * * * *'),
                 new BooleanFilter(true),
-            ]
+            ],
         );
 
         $this->assertCount(2, $task->getFilters());
@@ -65,7 +65,7 @@ class TaskTest extends TestCase
 
         new Task(
             commands: [],
-            filters: new Cron('* * * * *')
+            filters: new Cron('* * * * *'),
         );
     }
 
@@ -77,7 +77,7 @@ class TaskTest extends TestCase
         new Task(
             commands: new YiiConsoleCommand('test/action'),
             filters: new Cron('* * * * *'),
-            timeout: -1
+            timeout: -1,
         );
     }
 
@@ -87,14 +87,14 @@ class TaskTest extends TestCase
 
         new Task(
             commands: new YiiConsoleCommand('test/action'),
-            timeout: 0
+            timeout: 0,
         );
     }
 
     public function testDefaultTimeout(): void
     {
         $task = new Task(
-            commands: new YiiConsoleCommand('test/action')
+            commands: new YiiConsoleCommand('test/action'),
         );
 
         $this->assertSame(900, $task->getTimeout()); // 15 minutes
@@ -103,7 +103,7 @@ class TaskTest extends TestCase
     public function testNullDescription(): void
     {
         $task = new Task(
-            commands: new YiiConsoleCommand('test/action')
+            commands: new YiiConsoleCommand('test/action'),
         );
 
         $this->assertNull($task->getDescription());
@@ -113,7 +113,7 @@ class TaskTest extends TestCase
     {
         $task = new Task(
             commands: new YiiConsoleCommand('test/action'),
-            filters: true // Boolean should be normalized to BooleanFilter
+            filters: true, // Boolean should be normalized to BooleanFilter
         );
 
         $filters = $task->getFilters();
@@ -125,7 +125,7 @@ class TaskTest extends TestCase
     {
         $task = new Task(
             commands: new YiiConsoleCommand('test/action'),
-            filters: fn(\DateTimeInterface $dt) => true
+            filters: fn(\DateTimeInterface $dt) => true,
         );
 
         $filters = $task->getFilters();
@@ -141,7 +141,7 @@ class TaskTest extends TestCase
                 new Cron('* * * * *'),
                 true,
                 fn(\DateTimeInterface $dt) => true,
-            ]
+            ],
         );
 
         $filters = $task->getFilters();
@@ -155,7 +155,7 @@ class TaskTest extends TestCase
     {
         $task = new Task(
             commands: new YiiConsoleCommand('test/action'),
-            filters: []
+            filters: [],
         );
 
         $this->assertCount(0, $task->getFilters());
@@ -164,7 +164,7 @@ class TaskTest extends TestCase
     public function testReadonlyProperties(): void
     {
         $task = new Task(
-            commands: new YiiConsoleCommand('test/action')
+            commands: new YiiConsoleCommand('test/action'),
         );
 
         // Readonly class - properties cannot be modified
@@ -180,7 +180,7 @@ class TaskTest extends TestCase
             commands: [
                 new YiiConsoleCommand('test/action'),
                 'invalid-command', // Not a CommandInterface
-            ]
+            ],
         );
     }
 }

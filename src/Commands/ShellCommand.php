@@ -22,8 +22,7 @@ readonly class ShellCommand implements CommandInterface
     public function __construct(
         private string $command,
         private ?string $description = null,
-    ) {
-    }
+    ) {}
 
     public function toProcess(): Process
     {

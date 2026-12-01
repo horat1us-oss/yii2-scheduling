@@ -7,6 +7,4 @@ namespace Horat1us\Yii\Schedule\Exceptions;
 /**
  * Base exception for all schedule-related errors.
  */
-class ScheduleException extends \Exception
-{
-}
+class ScheduleException extends \Exception {}

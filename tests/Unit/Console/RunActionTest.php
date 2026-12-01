@@ -47,7 +47,7 @@ class RunActionTest extends TestCase
             'run',
             $this->controller,
             $this->scheduleManager,
-            $this->taskRunner
+            $this->taskRunner,
         );
 
         $this->assertInstanceOf(RunAction::class, $action);
@@ -65,7 +65,7 @@ class RunActionTest extends TestCase
             ->method('stdout')
             ->with(
                 $this->stringContains('No tasks are due'),
-                $this->anything()
+                $this->anything(),
             );
 
         $this->taskRunner
@@ -76,7 +76,7 @@ class RunActionTest extends TestCase
             'run',
             $this->controller,
             $this->scheduleManager,
-            $this->taskRunner
+            $this->taskRunner,
         );
 
         $exitCode = $action->run();
@@ -110,7 +110,7 @@ class RunActionTest extends TestCase
             'run',
             $this->controller,
             $this->scheduleManager,
-            $this->taskRunner
+            $this->taskRunner,
         );
 
         $exitCode = $action->run();
@@ -141,7 +141,7 @@ class RunActionTest extends TestCase
             'run',
             $controller,
             $this->scheduleManager,
-            $this->taskRunner
+            $this->taskRunner,
         );
 
         $action->run();
@@ -166,16 +166,16 @@ class RunActionTest extends TestCase
             ->with(
                 $this->logicalOr(
                     $this->equalTo(TaskRunner::EVENT_BEFORE_TASK),
-                    $this->equalTo(TaskRunner::EVENT_AFTER_TASK)
+                    $this->equalTo(TaskRunner::EVENT_AFTER_TASK),
                 ),
-                $this->isCallable()
+                $this->isCallable(),
             );
 
         $action = new RunAction(
             'run',
             $this->controller,
             $this->scheduleManager,
-            $this->taskRunner
+            $this->taskRunner,
         );
 
         $action->run();
@@ -210,7 +210,7 @@ class RunActionTest extends TestCase
             'run',
             $this->controller,
             $this->scheduleManager,
-            $taskRunner
+            $taskRunner,
         );
 
         $action->run();
@@ -220,7 +220,7 @@ class RunActionTest extends TestCase
         $process->method('getErrorOutput')->willReturn('');
         $taskRunner->trigger(
             TaskRunner::EVENT_AFTER_TASK,
-            new AfterTaskEvent($task, new \DateTime(), [$process], 1.0, timedOut: true)
+            new AfterTaskEvent($task, new \DateTime(), [$process], 1.0, timedOut: true),
         );
 
         $this->assertStringContainsString('✗ Timed out: Slow Task (1s)', $output);

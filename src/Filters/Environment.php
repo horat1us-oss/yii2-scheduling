@@ -19,20 +19,19 @@ readonly class Environment implements FilterInterface
      */
     public function __construct(
         private string|array $allowedEnvironments,
-    ) {
-    }
+    ) {}
 
     public function passes(\DateTimeInterface $dateTime): bool
     {
         $currentEnv = YII_ENV;
-        $allowed = (array)$this->allowedEnvironments;
+        $allowed = (array) $this->allowedEnvironments;
 
         return in_array($currentEnv, $allowed, true);
     }
 
     public function getDescription(): string
     {
-        $environments = implode(', ', (array)$this->allowedEnvironments);
+        $environments = implode(', ', (array) $this->allowedEnvironments);
         return "Environment: {$environments}";
     }
 }

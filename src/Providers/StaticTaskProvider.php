@@ -27,8 +27,7 @@ readonly class StaticTaskProvider implements TaskProviderInterface
      */
     public function __construct(
         private array $tasks = [],
-    ) {
-    }
+    ) {}
 
     public function getTasks(): array
     {

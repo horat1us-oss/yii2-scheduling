@@ -84,7 +84,7 @@ class LoggingBehavior extends Behavior
 
         Yii::info(
             "Starting task: {$description} ({$commandCount} commands, {$filterCount} filters)",
-            $this->logCategory
+            $this->logCategory,
         );
     }
 
@@ -102,7 +102,7 @@ class LoggingBehavior extends Behavior
         if ($event->timedOut) {
             Yii::error(
                 "Task timed out after {$event->task->getTimeout()}s: {$description}",
-                $this->logCategory
+                $this->logCategory,
             );
         } elseif (!$event->isSuccessful()) {
             Yii::error("Task failed: {$description}", $this->logCategory);
@@ -112,9 +112,9 @@ class LoggingBehavior extends Behavior
                     "Task completed: %s (%d processes, %.2fs)",
                     $description,
                     count($event->processes),
-                    round($event->executionTime, 2)
+                    round($event->executionTime, 2),
                 ),
-                $this->logCategory
+                $this->logCategory,
             );
         }
 

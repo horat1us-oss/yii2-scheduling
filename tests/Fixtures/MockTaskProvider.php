@@ -15,9 +15,8 @@ use Horat1us\Yii\Schedule\Tasks\Task;
 class MockTaskProvider implements TaskProviderInterface
 {
     public function __construct(
-        private readonly array $tasks = []
-    ) {
-    }
+        private readonly array $tasks = [],
+    ) {}
 
     public function getTasks(): array
     {
@@ -30,12 +29,12 @@ class MockTaskProvider implements TaskProviderInterface
             new Task(
                 commands: new YiiConsoleCommand('cache/flush'),
                 filters: new Cron('0 1 * * *'),
-                description: 'Daily cache flush'
+                description: 'Daily cache flush',
             ),
             new Task(
                 commands: new YiiConsoleCommand('queue/process'),
                 filters: new Cron('*/5 * * * *'),
-                description: 'Process queue every 5 minutes'
+                description: 'Process queue every 5 minutes',
             ),
         ];
     }

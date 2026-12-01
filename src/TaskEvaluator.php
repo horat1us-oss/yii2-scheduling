@@ -52,7 +52,7 @@ class TaskEvaluator
     {
         return array_filter(
             $tasks,
-            fn(TaskInterface $task) => $this->isDue($task, $dateTime)
+            fn(TaskInterface $task) => $this->isDue($task, $dateTime),
         );
     }
 }

@@ -130,12 +130,12 @@ class ScheduleManagerTest extends TestCase
     {
         $dueTask = new Task(
             commands: new YiiConsoleCommand('due-task'),
-            filters: new BooleanFilter(true)
+            filters: new BooleanFilter(true),
         );
 
         $notDueTask = new Task(
             commands: new YiiConsoleCommand('not-due-task'),
-            filters: new BooleanFilter(false)
+            filters: new BooleanFilter(false),
         );
 
         $this->manager->addTask($dueTask);

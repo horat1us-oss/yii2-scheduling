@@ -23,8 +23,7 @@ readonly class YiiConsoleCommand implements CommandInterface
         private string $route,
         private array $options = [],
         private ?string $yiiExecutable = null,
-    ) {
-    }
+    ) {}
 
     public function toProcess(): Process
     {
@@ -36,11 +35,11 @@ readonly class YiiConsoleCommand implements CommandInterface
 
         foreach ($this->options as $key => $value) {
             if (is_int($key)) {
-                $command[] = $this->escapeArgument((string)$value);
+                $command[] = $this->escapeArgument((string) $value);
             } elseif ($value === true) {
                 $command[] = "--{$key}";
             } elseif ($value !== false && $value !== null) {
-                $command[] = "--{$key}=" . $this->escapeArgument((string)$value);
+                $command[] = "--{$key}=" . $this->escapeArgument((string) $value);
             }
         }
 
@@ -52,7 +51,7 @@ readonly class YiiConsoleCommand implements CommandInterface
         $options = [];
         foreach ($this->options as $key => $value) {
             if (is_int($key)) {
-                $options[] = (string)$value;
+                $options[] = (string) $value;
             } elseif ($value === true) {
                 $options[] = "--{$key}";
             } elseif ($value !== false && $value !== null) {

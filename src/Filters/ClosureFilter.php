@@ -23,12 +23,11 @@ readonly class ClosureFilter implements FilterInterface
     public function __construct(
         private \Closure $closure,
         private ?string $description = null,
-    ) {
-    }
+    ) {}
 
     public function passes(\DateTimeInterface $dateTime): bool
     {
-        return (bool)($this->closure)($dateTime);
+        return (bool) ($this->closure)($dateTime);
     }
 
     public function getDescription(): string

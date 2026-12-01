@@ -24,7 +24,7 @@ class TaskEvaluatorTest extends TestCase
     {
         $task = new Task(
             commands: new YiiConsoleCommand('test/action'),
-            filters: []
+            filters: [],
         );
 
         $this->assertTrue($this->evaluator->isDue($task, new \DateTime()));
@@ -34,7 +34,7 @@ class TaskEvaluatorTest extends TestCase
     {
         $task = new Task(
             commands: new YiiConsoleCommand('test/action'),
-            filters: new BooleanFilter(true)
+            filters: new BooleanFilter(true),
         );
 
         $this->assertTrue($this->evaluator->isDue($task, new \DateTime()));
@@ -44,7 +44,7 @@ class TaskEvaluatorTest extends TestCase
     {
         $task = new Task(
             commands: new YiiConsoleCommand('test/action'),
-            filters: new BooleanFilter(false)
+            filters: new BooleanFilter(false),
         );
 
         $this->assertFalse($this->evaluator->isDue($task, new \DateTime()));
@@ -58,7 +58,7 @@ class TaskEvaluatorTest extends TestCase
                 new BooleanFilter(true),
                 new BooleanFilter(true),
                 new BooleanFilter(true),
-            ]
+            ],
         );
 
         $this->assertTrue($this->evaluator->isDue($task, new \DateTime()));
@@ -72,7 +72,7 @@ class TaskEvaluatorTest extends TestCase
                 new BooleanFilter(true),
                 new BooleanFilter(false), // This one fails
                 new BooleanFilter(true),
-            ]
+            ],
         );
 
         $this->assertFalse($this->evaluator->isDue($task, new \DateTime()));
@@ -82,7 +82,7 @@ class TaskEvaluatorTest extends TestCase
     {
         $task = new Task(
             commands: new YiiConsoleCommand('test/action'),
-            filters: new Cron('* * * * *') // Every minute
+            filters: new Cron('* * * * *'), // Every minute
         );
 
         $this->assertTrue($this->evaluator->isDue($task, new \DateTime()));
@@ -92,7 +92,7 @@ class TaskEvaluatorTest extends TestCase
     {
         $task = new Task(
             commands: new YiiConsoleCommand('test/action'),
-            filters: new Cron('0 1 * * *') // Daily at 1 AM
+            filters: new Cron('0 1 * * *'), // Daily at 1 AM
         );
 
         $dateTime = new \DateTime('2025-01-01 12:00:00'); // Noon
@@ -104,15 +104,15 @@ class TaskEvaluatorTest extends TestCase
         $tasks = [
             new Task(
                 commands: new YiiConsoleCommand('task1'),
-                filters: new BooleanFilter(true)
+                filters: new BooleanFilter(true),
             ),
             new Task(
                 commands: new YiiConsoleCommand('task2'),
-                filters: new BooleanFilter(false)
+                filters: new BooleanFilter(false),
             ),
             new Task(
                 commands: new YiiConsoleCommand('task3'),
-                filters: new BooleanFilter(true)
+                filters: new BooleanFilter(true),
             ),
         ];
 
@@ -146,11 +146,11 @@ class TaskEvaluatorTest extends TestCase
         $tasks = [
             new Task(
                 commands: new YiiConsoleCommand('task1'),
-                filters: new BooleanFilter(false)
+                filters: new BooleanFilter(false),
             ),
             new Task(
                 commands: new YiiConsoleCommand('task2'),
-                filters: new BooleanFilter(false)
+                filters: new BooleanFilter(false),
             ),
         ];
 
@@ -167,7 +167,7 @@ class TaskEvaluatorTest extends TestCase
                 new Cron('* * * * *'), // Passes
                 new BooleanFilter(true), // Passes
                 fn(\DateTimeInterface $dt) => true, // Passes
-            ]
+            ],
         );
 
         $this->assertTrue($this->evaluator->isDue($task, new \DateTime()));
