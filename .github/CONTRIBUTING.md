@@ -51,7 +51,7 @@ Coverage reports will be in the `coverage/` directory.
 
 ## Code Style
 
-This project follows PSR-12 coding standards.
+This project follows PER-CS 3.0 coding standards (checked with PHP-CS-Fixer).
 
 ### Check Code Style
 
@@ -62,18 +62,18 @@ composer lint
 ### Auto-fix Code Style Issues
 
 ```bash
-composer phpcbf
+composer fix
 ```
 
 ## Continuous Integration
 
 ### GitHub Actions Workflow
 
-The project uses GitHub Actions for CI/CD with three jobs:
+The project uses GitHub Actions for CI/CD with two jobs, `PHP 8.4 Test on ubuntu-latest` and `PHP 8.5 Test on ubuntu-latest`. Each job:
 
-1. **Lint** - Checks PSR-12 code style compliance
-2. **Test** - Runs the full test suite
-3. **Coverage** - Generates and uploads coverage to Codecov
+1. **Lint** - Checks PER-CS 3.0 code style compliance (PHP-CS-Fixer)
+2. **Test** - Runs the full test suite with coverage
+3. **Coverage** - Uploads coverage to Codecov
 
 ### Setting Up Codecov (For Maintainers)
 
@@ -102,12 +102,12 @@ To enable code coverage reporting:
 
 To test against additional PHP versions:
 
-1. Edit `.github/workflows/ci.yml`
-2. Update the matrix strategy in both `lint` and `test` jobs:
+1. Edit `.github/workflows/php.yml`
+2. Update the `php-versions` matrix:
 
 ```yaml
 matrix:
-  php: ['8.4', '8.5']  # Add new versions here
+  php-versions: [ '8.4', '8.5' ]  # Add new versions here
 ```
 
 3. Test locally with the new version if possible

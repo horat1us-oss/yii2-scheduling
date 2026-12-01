@@ -21,7 +21,7 @@
 .github/ export-ignore
 .phpunit.cache/ export-ignore
 phpunit.xml export-ignore
-.codecov.yml export-ignore
+/codecov.yml export-ignore
 /.php-cs-fixer.dist.php export-ignore
 
 # Tests
