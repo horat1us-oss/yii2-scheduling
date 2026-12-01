@@ -1,6 +1,6 @@
 # Yii2 Scheduling Package
 
-[![CI](https://github.com/horat1us/yii2-scheduling/workflows/CI/badge.svg)](https://github.com/horat1us/yii2-scheduling/actions)
+[![CI](https://github.com/horat1us-oss/yii2-scheduling/workflows/CI/badge.svg)](https://github.com/horat1us-oss/yii2-scheduling/actions)
 [![codecov](https://codecov.io/gh/horat1us/yii2-scheduling/branch/master/graph/badge.svg)](https://codecov.io/gh/horat1us/yii2-scheduling)
 [![PHP Version](https://img.shields.io/badge/php-%3E%3D8.4-8892BF.svg)](https://php.net/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
