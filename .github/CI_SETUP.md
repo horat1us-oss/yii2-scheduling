@@ -192,7 +192,7 @@ docker run --rm -v $(pwd):/app -w /app php:8.5-cli composer test
 - View individual job logs
 
 ### View Coverage Reports
-- Visit [Codecov dashboard](https://codecov.io/gh/horat1us/yii2-scheduling)
+- Visit [Codecov dashboard](https://codecov.io/gh/horat1us-oss/yii2-scheduling)
 - See coverage trends over time
 - Compare coverage between branches/PRs
 

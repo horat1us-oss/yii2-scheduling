@@ -490,7 +490,7 @@ Tests cover:
 - ✅ Event system (BeforeTaskEvent, AfterTaskEvent)
 - ✅ Bootstrap integration and DI container setup
 
-Coverage reports are automatically uploaded to [Codecov](https://codecov.io/gh/horat1us/yii2-scheduling).
+Coverage reports are automatically uploaded to [Codecov](https://codecov.io/gh/horat1us-oss/yii2-scheduling).
 
 ## Code Style
 
