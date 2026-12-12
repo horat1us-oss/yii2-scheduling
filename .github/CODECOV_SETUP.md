@@ -51,7 +51,7 @@ Then:
 
 Visit your repository on Codecov:
 ```
-https://codecov.io/gh/horat1us/yii2-scheduling
+https://codecov.io/gh/horat1us-oss/yii2-scheduling
 ```
 
 You should see:
@@ -80,7 +80,7 @@ coverage:
 Add badges to README.md:
 
 ```markdown
-[![codecov](https://codecov.io/gh/horat1us/yii2-scheduling/branch/master/graph/badge.svg)](https://codecov.io/gh/horat1us/yii2-scheduling)
+[![codecov](https://codecov.io/gh/horat1us-oss/yii2-scheduling/branch/master/graph/badge.svg)](https://codecov.io/gh/horat1us-oss/yii2-scheduling)
 ```
 
 ## Troubleshooting
