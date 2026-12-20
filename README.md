@@ -390,6 +390,39 @@ Add this to your crontab to check for due tasks every minute:
 * * * * * cd /path/to/project && php yii schedule/run >> /dev/null 2>&1
 ```
 
+### Several Schedulers
+
+When `schedule/run` starts on several servers or containers, give `Bootstrap` a mutex so that only the first
+run of each minute executes the due tasks:
+
+```php
+// config/console.php
+'container' => [
+    'definitions' => [
+        Horat1us\Yii\Schedule\Bootstrap::class => [
+            'mutex' => [
+                'class' => yii\redis\Mutex::class, // yiisoft/yii2-redis
+                'autoRelease' => false,
+                'expire' => 120,
+            ],
+        ],
+    ],
+],
+```
+
+`mutex` takes a `yii\mutex\Mutex` instance, definition or application component ID; `null` (the default) runs
+without a lock. Before it looks for due tasks, `schedule/run` acquires `schedule/run/<Y-m-d H:i>` for the minute
+it runs for and never releases it. A run that cannot acquire the lock prints `Another scheduler already runs <minute>`
+and exits with code 0. If the mutex throws, for example when its store is down, the error is logged in the
+`schedule` category and the tasks run.
+
+The lock has to outlive the run that acquired it:
+
+- `autoRelease => false`, otherwise the mutex releases its locks when the process exits.
+- An expiry of about 120 seconds, enough to outlast the gap between the schedulers' starts. Each minute has its own lock.
+- A store shared by all schedulers that keeps the lock after the process ends, such as Redis. `FileMutex` and
+  the database mutexes hold a lock only while the process or its connection lives.
+
 ## Advanced Usage
 
 ### Custom Task Implementation

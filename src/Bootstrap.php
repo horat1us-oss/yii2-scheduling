@@ -6,9 +6,11 @@ namespace Horat1us\Yii\Schedule;
 
 use Horat1us\Yii\Schedule\Behaviors\LoggingBehavior;
 use Horat1us\Yii\Schedule\Console\Controller;
+use Horat1us\Yii\Schedule\Console\RunAction;
 use yii\base\Application;
 use yii\base\BootstrapInterface;
 use yii\console\Application as ConsoleApplication;
+use yii\mutex\Mutex;
 
 /**
  * Bootstrap class for the scheduling package.
@@ -17,6 +19,7 @@ use yii\console\Application as ConsoleApplication;
  * - Registers the schedule console controller
  * - Configures ScheduleManager as a singleton in the DI container
  * - Attaches LoggingBehavior to TaskRunner
+ * - Passes the optional mutex to the run action
  *
  * Usage in config/console.php:
  * ```php
@@ -46,6 +49,12 @@ class Bootstrap implements BootstrapInterface
      */
     public array|string $loggingBehavior = LoggingBehavior::class;
 
+    /**
+     * @var Mutex|array|string|null Mutex passed to `schedule/run` so that only one run per minute executes
+     * the due tasks: an instance, a definition or an application component ID. `null` runs without a lock.
+     */
+    public Mutex|array|string|null $mutex = null;
+
     public function bootstrap($app): void
     {
         // Only register controller in console applications
@@ -69,5 +78,9 @@ class Bootstrap implements BootstrapInterface
 
         // Register TaskEvaluator
         \Yii::$container->setSingleton(TaskEvaluator::class);
+
+        if ($this->mutex !== null) {
+            \Yii::$container->set(RunAction::class, ['mutex' => $this->mutex]);
+        }
     }
 }
