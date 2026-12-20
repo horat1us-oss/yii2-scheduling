@@ -91,7 +91,7 @@ class RunAction extends Action
         try {
             return $mutex->acquire("schedule/run/{$minute}");
         } catch (\Exception $exception) {
-            \Yii::error("Schedule lock for {$minute} failed, running without it: {$exception->getMessage()}", 'schedule');
+            \Yii::error("Schedule lock failed, running without it: {$exception->getMessage()}", 'schedule');
             return true;
         }
     }

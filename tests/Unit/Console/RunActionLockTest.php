@@ -76,7 +76,7 @@ class RunActionLockTest extends TestCase
 
         $messages = \Yii::getLogger()->messages;
         $this->assertSame(
-            'Schedule lock for 2025-01-01 12:00 failed, running without it: Connection refused',
+            'Schedule lock failed, running without it: Connection refused',
             end($messages)[0],
         );
     }
