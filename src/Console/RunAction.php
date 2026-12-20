@@ -87,8 +87,8 @@ class RunAction extends Action
             return true;
         }
 
-        $mutex = Instance::ensure($this->mutex, Mutex::class);
         try {
+            $mutex = Instance::ensure($this->mutex, Mutex::class);
             return $mutex->acquire("schedule/run/{$minute}");
         } catch (\Exception $exception) {
             \Yii::error("Schedule lock failed, running without it: {$exception->getMessage()}", 'schedule');
