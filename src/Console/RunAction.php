@@ -12,7 +12,9 @@ use Horat1us\Yii\Schedule\ScheduleManager;
 use Horat1us\Yii\Schedule\TaskRunner;
 use yii\base\Action;
 use yii\console\ExitCode;
+use yii\di\Instance;
 use yii\helpers\Console;
+use yii\mutex\Mutex;
 
 /**
  * Action that runs all due scheduled tasks.
@@ -22,6 +24,12 @@ use yii\helpers\Console;
  */
 class RunAction extends Action
 {
+    /**
+     * @var Mutex|array|string|null Mutex that lets only one run per minute execute the due tasks:
+     * an instance, a definition or an application component ID. `null` runs without a lock.
+     */
+    public Mutex|array|string|null $mutex = null;
+
     private ScheduleManager $scheduleManager;
     private TaskRunner $taskRunner;
 
@@ -40,6 +48,13 @@ class RunAction extends Action
     public function run(): int
     {
         $dateTime = Carbon::parse($this->controller->currentTime);
+        $minute = $dateTime->format('Y-m-d H:i');
+
+        if (!$this->acquireMinute($minute)) {
+            $this->controller->stdout("Another scheduler already runs {$minute}\n", Console::FG_YELLOW);
+            return ExitCode::OK;
+        }
+
         $dueTasks = $this->scheduleManager->getDueTasks($dateTime);
 
         if (empty($dueTasks)) {
@@ -61,6 +76,24 @@ class RunAction extends Action
         $this->controller->stdout("\nAll tasks completed.\n", Console::FG_GREEN);
 
         return ExitCode::OK;
+    }
+
+    /**
+     * The lock is never released: it expires by itself, so a scheduler starting later in the same minute skips it.
+     */
+    private function acquireMinute(string $minute): bool
+    {
+        if ($this->mutex === null) {
+            return true;
+        }
+
+        try {
+            $mutex = Instance::ensure($this->mutex, Mutex::class);
+            return $mutex->acquire("schedule/run/{$minute}");
+        } catch (\Exception $exception) {
+            \Yii::error("Schedule lock failed, running without it: {$exception->getMessage()}", 'schedule');
+            return true;
+        }
     }
 
     private function attachEventHandlers(): void
